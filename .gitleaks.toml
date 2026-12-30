@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+# The contact form's Web3Forms access key is public by design: it only lets a
+# page send messages to the site owner. Only this exact value is allowed.
+[[allowlists]]
+description = "Web3Forms public access key"
+regexTarget = "secret"
+regexes = ['''^4f84e143-8afc-49bf-9625-ce3b0e2801b1$''']

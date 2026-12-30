@@ -1,0 +1,185 @@
+# Guy Marie Kayijuka
+
+> Senior Infrastructure, Cloud Security & IAM Specialist. I build secure, modern digital workplaces: Zero Trust identity, managed endpoints, protected data and audit-ready cloud. Tier 3 escalation point for 1,000+ users, Microsoft certified in Azure security, and a builder of AI tools on the side. Montreal-based, bilingual, open to remote roles.
+
+- Location: Montreal, QC, Canada. Canadian citizen, open to remote roles with Canadian or US employers.
+- Languages: English and French
+- Certifications: AZ-500 Azure Security Engineer, AZ-104 Azure Administrator, CCNA, Fortinet FCA. In progress, not yet earned: SC-100, ITIL Foundation.
+- Contact: guymariekayijuka@gmail.com, https://www.linkedin.com/in/gmkayijuka
+
+## Documents
+
+- [Portfolio site](https://gmk.groupekawe.com/): case studies, browser cyber labs, free tools, in English and French
+- [Resume (PDF)](https://gmk.groupekawe.com/resume.pdf): full work history
+- [One-page brief (PDF)](https://gmk.groupekawe.com/brief.pdf): summary for recruiters
+
+## Case studies
+
+### Zero Trust identity
+- 100% of staff covered 1,000+ users
+- Goal
+- Protect every sign-in without slowing people down.
+- What I did
+- Designed and enforce Conditional Access, MFA, device compliance and PIM in Entra ID, then rolled out passwordless sign-in with Windows Hello for Business and FIDO2 YubiKeys. Govern app registrations and user consent.
+- Entra ID, Conditional Access, PIM, Windows Hello, YubiKey
+
+### Modern endpoint management
+- Up to 5 h → about 30 min per laptop Many devices at once No missed apps or settings
+- Goal
+- Give every device a secure, consistent setup from day one.
+- What I did
+- Deploy Windows devices with Intune and Windows Autopilot, package Win32 apps with PSADT, and manage Apple devices through Apple Business Manager. Harden endpoints with Defender for Endpoint, ASR rules and BitLocker.
+- Intune, Autopilot, PSADT, Defender for Endpoint, BitLocker
+
+### Audit-ready compliance
+- Findings closed on agreed timelines Evidence ready on demand
+- Goal
+- Pass SOC 2 and ISO 27001 audits and keep evidence ready.
+- What I did
+- Supported audits with third-party auditors and penetration testers, remediated findings on agreed timelines, and enforce baselines with automated checks.
+- SOC 2, ISO 27001, Azure Policy, AWS Config, Defender for Cloud
+
+### Migrations to Microsoft 365
+- Delivered through company expansions Mail secured with DKIM and DMARC
+- Goal
+- Move people and data with minimal disruption.
+- What I did
+- Led tenant-to-tenant, SharePoint, OneDrive and mailbox migrations, plus Entra Connect and Exchange hybrid projects, with DKIM and DMARC for mail security.
+- Exchange hybrid, Entra Connect, SharePoint, OneDrive
+
+### Secure AI readiness
+- Oversharing removed before rollout
+- Goal
+- Make sure Copilot only surfaces what people should see.
+- What I did
+- Audited SharePoint, Teams and OneDrive permissions to remove oversharing, and applied Purview sensitivity labels, DLP and retention.
+- Microsoft Purview, DLP, Copilot, SharePoint
+
+### HR and payroll platform
+- Single sign-on with Entra ID Warehouse time clocks live
+- Goal
+- Bring a new HR system online, from sign-in to the warehouse floor.
+- What I did
+- Helped configure UKG for HR and payroll, integrated it with Entra ID single sign-on, and set up and installed its time-clock terminals in the warehouse.
+- UKG, Entra ID SSO, Hardware rollout
+
+## Skills
+
+### Identity & access
+- I administer accounts, groups, permissions and policies, and decide who can reach what, from where and on which device.
+- Microsoft Entra ID, Active Directory, Conditional Access, MFA, PIM, RBAC, Passwordless, App registrations, Group Policy
+
+### Endpoint management
+- I set up, secure and support 2,000+ laptops, tablets and phones.
+- Intune, Windows Autopilot, PSADT, BitLocker, Compliance policies, Apple Business Manager
+
+### Microsoft 365
+- I run mail, files and Teams for 1,000+ users, and move tenants, mailboxes and sites with little disruption.
+- Exchange Online, Exchange hybrid, SharePoint, OneDrive, Teams, Purview, Entra Connect, ADFS, DKIM & DMARC
+
+### Security operations
+- I lead incident response, do the root cause analysis, and deploy monitoring that catches a repeat early.
+- Defender for Endpoint, ASR rules, Defender for Identity, Defender for Office 365, Defender for Cloud Apps, Microsoft Sentinel, Incident response
+
+### Cloud & compliance
+- I support SOC 2 and ISO 27001 audits, fix the findings, and keep baselines enforced with automated checks.
+- Azure, Azure Policy, Defender for Cloud, AWS Security Hub, GuardDuty, Google Cloud, SOC 2, ISO 27001
+
+### Infrastructure & network
+- I maintain servers, virtual machines and backups, validate restores, and troubleshoot DNS, VPN and TCP/IP.
+- Windows Server, VMware vSphere, Veeam, Azure Virtual Desktop, RDS, Fortinet, Cisco, ExtremeCloud IQ, VLANs & VPN
+
+### Automation & code
+- I automate repeat admin work, so it's done the same way every time.
+- PowerShell, Microsoft Graph, Python, Bash, SQL, JavaScript, TypeScript, React, GitHub Actions
+
+### Platforms & ITSM
+- I handle 30+ tickets a day within SLA as the Tier 3 escalation point, write runbooks and knowledge-base articles, and coach Tier 1 and Tier 2.
+- ITIL practices, Jira, ServiceNow, Atlassian, GitHub, Google Workspace, Slack, UKG, Shopify
+
+## Projects
+
+### Supplier Data Intake Hub
+- Problem
+- Supplier price lists were re-keyed into the ERP by hand.
+- What I built
+- A workflow, now in use, that takes in supplier price lists, flags price jumps, unknown parts and duplicates for human review, then produces an upload-ready file.
+- Workflow automation, Data validation, ERP
+
+### TagNib and ReplyNib
+- Problem
+- Small sellers lose hours writing listings and answering reviews.
+- What I built
+- Two Chrome extensions backed by TypeScript Cloudflare Workers that use the Claude API to rewrite marketplace listings and draft replies to customer reviews.
+- Nine marketplaces, including TikTok Shop and Walmart, each with its own title, tag and length rules.
+- ReplyNib leaves a marked blank instead of inventing details, with privacy modes for patient and client confidentiality.
+- Fixed a cross-product billing flaw, added one license key for both, signed-webhook checks and rate limits. 85 automated tests pass.
+- TypeScript, Cloudflare Workers, Claude API, Stripe, Chrome MV3
+
+### KAWE
+- Problem
+- Small businesses need a site that captures leads, not just a brochure.
+- What I built
+- A web platform with a landing site, an embeddable quote estimator that sends leads to a CRM by webhook, and a staff and client portal, deployed through GitHub Actions with keyless Workload Identity Federation.
+- Firebase, GitHub Actions, Google Cloud, Webhooks
+
+### LiTown
+- Problem
+- One app needed to run on the web, iOS and Android.
+- What I built
+- A cross-platform app built with React and Vite and packaged for iOS and Android with Capacitor.
+- React, Vite, Capacitor, Firebase
+
+## Timeline
+
+- 2015 to 2017
+- Helpdesk technician in telecom: Active Directory, Microsoft 365, networking, backups
+- 2016 to 2017
+- Diploma in business communication, then a vocational diploma (DEP) in technical support
+- 2019 to now
+- Tier 3 infrastructure administrator: identity, endpoints, security, compliance, migrations
+- Certified
+- AZ-104, AZ-500, CCNA, Fortinet FCA
+- Next
+- SC-100, ITIL Foundation, and a remote role building secure workplaces
+
+## ITIL practices in daily work
+
+### Incident management
+- I'm the Tier 3 escalation point. I restore service first and keep people informed along the way.
+
+### Problem management
+- I do the root cause analysis, fix the cause, and add monitoring that catches a repeat early.
+
+### Change enablement
+- I pilot, plan a rollback and roll out in phases, watching tickets and logs before the next group.
+
+### Service level management
+- I handle 30+ tickets a day within SLA in Jira and ServiceNow.
+
+### Knowledge management
+- I write runbooks and knowledge-base articles, so Tier 1 and Tier 2 can solve it next time.
+
+### Deployment management
+- I ship devices with Autopilot and packaged apps with PSADT, set up the same way every time.
+
+### Service continuity management
+- I maintain Veeam backups and validate restores before anyone needs them.
+
+### Supplier management
+- I handle vendors, licences and budgets.
+
+## Interview questions
+
+- Tell me about yourself.
+- I'm a senior infrastructure, cloud security and IAM specialist with 9+ years in IT. Today I'm the Tier 3 escalation point for 1,000+ users and 2,000+ devices, where I've built Zero Trust identity, modern endpoint management and audit-ready compliance. On the side I build web apps and AI tools.
+- What's your strongest skill?
+- Identity. I design and enforce Conditional Access, MFA and PIM in Entra ID, and I've rolled out passwordless sign-in with Windows Hello and FIDO2 YubiKeys. Most breaches start with a sign-in, so that's where I put my energy.
+- Why remote, and can you work our hours?
+- I'm based in Montreal and fully set up for remote work. I'm available for evening, after-hours and on-call schedules, and I'll match the hours your team needs.
+- What's a project you're proud of?
+- Getting our tenant ready for Copilot. Copilot shows people everything they can already access, so I audited SharePoint, Teams and OneDrive permissions, removed oversharing, and applied Purview labels and DLP before rollout.
+- How do you handle a critical incident?
+- Contain first, communicate early, then fix the root cause. I own the escalation end to end, write the RCA, and turn the fix into a runbook so Tier 1 and Tier 2 can handle it next time.
+- Why should we hire you?
+- You get someone who does the hands-on work and makes it last: secure controls, automation in PowerShell and Graph, clear documentation, and a team that's been coached to use them. In English and French.

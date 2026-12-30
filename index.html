@@ -292,6 +292,24 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 @media print{.deep{display:none!important}}
 footer{background:#040c18;color:var(--soft);font-size:14px;padding:18px max(5vw,16px)}
 @media(max-width:860px){.intro,.contact .wrap,.sim{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:4px}nav a{display:none}}
+.fdlg{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px)}
+.fdlg::backdrop{background:rgba(3,9,20,.78)}
+.fdlg h2{font-size:26px;padding-right:48px}.fdlg p{margin:0 0 14px}
+.fx{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.fto{background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;overflow-wrap:anywhere}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.fg label,.fl{display:block;font-size:15px;font-weight:600}
+.fdlg input:not([type=checkbox]),.fdlg textarea{display:block;width:100%;margin-top:5px;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid #4a6a94;background:var(--bg);color:#fff;font:inherit;font-size:16px;font-weight:400}
+.fdlg textarea{min-height:96px;resize:vertical}.fl{margin-top:14px}
+.fdlg input:focus-visible,.fdlg textarea:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.fdlg [aria-invalid=true]{border-color:var(--bad)!important}
+.fck{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:12px;font-weight:600;font-size:15px}.fck input{width:20px;height:20px;accent-color:var(--sky);flex:none}
+.fres{white-space:pre-line;background:var(--alt);border-left:3px solid var(--sky);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;color:#d6e6f7;margin:0}
+.fdlg .hp{position:absolute;left:-9999px}
+.fmsg{font-weight:600;margin:12px 0 0!important}.fmsg.e{color:#ff8d98}
+.fdlg .btn,.scout .btn,.contact .btn{border:0;font:inherit;font-weight:700;cursor:pointer}.fdlg .btn[disabled]{opacity:.6;cursor:wait}
+.win{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--alt);border:1px solid var(--line)}.win strong{display:block;font-size:18px}
+#boom{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 </style>
 </head>
 <body>
@@ -678,16 +696,18 @@ $stale | Group-Object OperatingSystem | ForEach-Object { Write-Host ("  {0,-12} 
 <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/gmkayijuka">linkedin.com/in/gmkayijuka</a></dd>
 <dt data-t="c3"></dt><dd data-t="c4"></dd>
 </dl>
+<p style="margin:0 0 12px"><button type="button" class="btn" data-form data-t="fopen"></button></p>
 <button class="copy" id="copyemail" type="button" data-t="copy"></button>
 <div class="clock"><div><span data-t="k1"></span><strong id="kg"></strong></div><div><span data-t="k2"></span><strong id="ky"></strong></div></div><p class="small" id="kov"></p></div>
 </div></section>
 <footer><div class="wrap">© Guy Marie Kayijuka · <span data-t="foot"></span></div></footer>
+<dialog class="fdlg" id="fdlg" aria-labelledby="fh"></dialog>
 <div id="pal" role="dialog" aria-modal="true" aria-label="Command palette"><div class="box"><input id="palin" autocomplete="off" aria-label="Search"><ul id="pallist"></ul></div></div>
 
 <script>
 {
 const T={
-en:{n8:"Free check",sch:"Free check: how secure is your Microsoft 365?",scl:"Eleven yes-or-no questions about your own tenant. Get a score and the fixes I'd make first. Nothing you click leaves this page.",
+en:{n8:"Free check",sch:"Free check: how secure is your Microsoft 365?",scl:"Eleven yes-or-no questions about your own tenant. Get a score and the fixes I'd make first. Your answers stay on this page unless you choose to send them to me.",
 arh:"How the pieces fit",arl:"The Microsoft security stack I run, layer by layer. Tap any piece to see what it does and what I do with it.",
 plh:"My first 90 days",pll:"What you can expect if you hire me. Pick the kind of role.",
 inh:"Incident report: malware on a laptop",inl:"How I handle an endpoint malware alert, written as a post-incident report. Anonymized and generalized: no company, user or system names.",ah2:"Ask my resume",al2:"Type a question the way you would ask me. Answers come only from my confirmed experience, so nothing here is made up.",asend:"Ask",aph:"e.g. Have you used Intune with Autopilot?",ano:"That one isn't on file. Email me and I'll answer directly: guymariekayijuka@gmail.com",asrc:"Source: ",hgo:"Start here:",cta4:"1-page brief",st:"Guy · system status",pal:"Jump to",palph:"Where to? Type a section, skill or command…",ih:"Interview me in 30 seconds",il:"The questions every recruiter asks, answered straight. Pick one.",n7:"Toolkit",kh:"Steal my scripts",kl:"Free PowerShell tools from my M365 Admin Toolkit, built on Microsoft Graph. Read-only unless the name says otherwise, logged, and -WhatIf ready.",kcopy:"Copy",kcopied:"Copied",knote:"MIT licensed. Test in a non-production tenant first.",n6:"Match my role",cta3:"Resume (PDF)",
@@ -716,7 +736,7 @@ ceh:"Certifications and training",cel:"Current certifications, with SC-100 and I
 train:"Training programs completed: CompTIA CySA+ and Security+ specializations, AWS Security Engineer, Google Cloud Cybersecurity, Microsoft AI and ML Engineering, Information Security Analyst, Python for Cybersecurity.",
 cth:"Let's build your secure workplace",ctl:"I'm open to remote roles in systems, infrastructure, Microsoft 365, security and IT operations, with Canadian or US employers. Canadian citizen, based in Montreal, available for the schedule your team needs.",
 c1:"Email",c2:"Phone",c3:"Location",c4:"Montreal, QC, Canada",copy:"Copy email address",copied:"Email copied",foot:"Driving productivity through technology"},
-fr:{n8:"Test gratuit",sch:"Test gratuit : votre Microsoft 365 est-il sécuritaire?",scl:"Onze questions oui ou non sur votre propre locataire. Obtenez une note et les correctifs que je ferais en premier. Rien de ce que vous cliquez ne quitte cette page.",
+fr:{n8:"Test gratuit",sch:"Test gratuit : votre Microsoft 365 est-il sécuritaire?",scl:"Onze questions oui ou non sur votre propre locataire. Obtenez une note et les correctifs que je ferais en premier. Vos réponses restent sur cette page, sauf si vous choisissez de me les envoyer.",
 arh:"Comment les pièces s'imbriquent",arl:"La pile de sécurité Microsoft que j'exploite, couche par couche. Touchez une pièce pour voir son rôle et ce que j'en fais.",
 plh:"Mes 90 premiers jours",pll:"Ce à quoi vous attendre si vous m'embauchez. Choisissez le type de poste.",
 inh:"Rapport d'incident : maliciel sur un portable",inl:"Ma façon de traiter une alerte de maliciel sur un poste, rédigée comme un rapport post-incident. Anonymisée et généralisée : aucun nom d'entreprise, d'utilisateur ou de système.",ah2:"Interrogez mon CV",al2:"Posez une question comme vous me la poseriez. Les réponses viennent seulement de mon expérience confirmée : rien n'est inventé.",asend:"Demander",aph:"ex. Avez-vous utilisé Intune avec Autopilot?",ano:"Cette information n'est pas au dossier. Écrivez-moi et je répondrai directement : guymariekayijuka@gmail.com",asrc:"Source : ",hgo:"Commencez ici :",cta4:"Résumé 1 page",st:"Guy · état du système",pal:"Aller à",palph:"Où aller? Tapez une section, une compétence ou une commande…",ih:"Passez-moi en entrevue en 30 secondes",il:"Les questions que tout recruteur pose, avec des réponses franches. Choisissez-en une.",n7:"Scripts",kh:"Prenez mes scripts",kl:"Des outils PowerShell gratuits de ma trousse M365 Admin Toolkit, basés sur Microsoft Graph. En lecture seule sauf indication contraire, journalisés et compatibles -WhatIf.",kcopy:"Copier",kcopied:"Copié",knote:"Licence MIT. Testez d'abord dans un locataire hors production.",n6:"Comparer un poste",cta3:"CV (PDF)",
@@ -1066,9 +1086,29 @@ function scOut(){
   const lvl=s>=85?(fr?'Solide':'Strong'):s>=60?(fr?'Correct, avec des trous':'Decent, with gaps'):(fr?'À risque':'At risk');
   const col=s>=85?'var(--ok)':s>=60?'var(--warn)':'var(--bad)';
   $('scout').innerHTML=n===0?`<p class="small">${fr?'Répondez aux questions pour voir votre note.':'Answer the questions to see your score.'}</p>`:
-  `<div class="big" style="color:${col}">${s}<span style="font-size:22px">/100</span></div><p style="margin:6px 0 0;font-weight:700">${lvl}</p><p class="small">${n}/11 ${fr?'répondues':'answered'}</p>${fixes.length?`<p class="k" style="color:var(--sky);font-weight:700;margin:12px 0 0">${fr?'Ce que je corrigerais en premier':"What I'd fix first"}</p><ul>${fixes.map(([x])=>`<li>${esc(x[2])}</li>`).join('')}</ul>`:''}<p class="small" style="margin-top:12px">${fr?'Vous voulez de l\'aide pour ces correctifs? ':'Want help with these fixes? '}<a href="#contact" style="color:var(--sky)">${fr?'Écrivez-moi':'Get in touch'}</a></p>`;
+  `<div class="big" style="color:${col}">${s}<span style="font-size:22px">/100</span></div><p style="margin:6px 0 0;font-weight:700">${lvl}</p><p class="small">${n}/11 ${fr?'répondues':'answered'}</p>${fixes.length?`<p class="k" style="color:var(--sky);font-weight:700;margin:12px 0 0">${fr?'Ce que je corrigerais en premier':"What I'd fix first"}</p><ul>${fixes.map(([x])=>`<li>${esc(x[2])}</li>`).join('')}</ul>`:''}${n===11?winHtml(s,fr):''}<p style="margin:16px 0 0"><button type="button" class="btn" data-form="score">${fr?'Envoyer mes résultats à Guy':'Send my results to Guy'}</button></p>`;
 }
-$('sclist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scA[+b.dataset.i]=+b.dataset.v;scDraw()});
+$('sclist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const was=Object.keys(scA).length;scA[+b.dataset.i]=+b.dataset.v;scDraw();
+  $('sclist').querySelector(`[data-i="${b.dataset.i}"][data-v="${b.dataset.v}"]`).focus({preventScroll:true});
+  if(Object.keys(scA).length===11){const k=winTier(scSum());if(was<11||k!==lastTier)boom(k);lastTier=k}});
+let lastTier=-1;
+const scSum=()=>SC.en.reduce((t,x,i)=>t+(scA[i]===1?x[1]:0),0);
+const winTier=s=>s===100?3:s>=85?2:s>=60?1:0;
+function winHtml(s,fr){const k=winTier(s),W=fr?[["Un premier pas honnête.","La plupart des correctifs ci-dessus s'activent avec des outils que vous avez peut-être déjà. Commencez par le premier."],["Bonne base!","Quelques correctifs vous séparent d'une note solide."],["Bravo, c'est solide!","Il reste peu à corriger. Gardez des preuves et révisez les accès régulièrement."],["100 sur 100. Chapeau!","Tout est en place selon vos réponses. Testez-le régulièrement pour que ça le reste."]]:[["An honest first step.","Many of the fixes above use tools you may already have. Start with the first one."],["Good foundation!","A few fixes stand between you and a strong score."],["Well done, that's strong!","Not much left to fix. Keep evidence and review access regularly."],["100 out of 100. Hats off!","Everything is in place, going by your answers. Test it regularly so it stays that way."]];
+  return `<div class="win"><strong>${['🧭','👏','🎉','🏆'][k]} ${W[k][0]}</strong>${W[k][1]}</div>`}
+/* celebration: none under 60, a small burst from 60, bigger from 85, biggest at 100. Off for reduced motion. */
+function boom(k){
+  if(!k||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const old=$('boom');if(old)old.remove();
+  const c=document.createElement('canvas');c.id='boom';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  const w=c.width=innerWidth,h=c.height=innerHeight,g=c.getContext('2d'),col=['#5cb4ff','#ff6b4a','#3ddc97','#ffc857','#ffffff'],P=[];
+  const burst=(x,y,n)=>{for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=h*(.5+Math.random()*.75);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,s:5+Math.random()*6,c:col[i%5]})}};
+  if(k===1)burst(w/2,h*.8,45);else{burst(w*.15,h*.85,80);burst(w*.85,h*.85,80);if(k===3)setTimeout(()=>burst(w/2,h*.6,150),500)}
+  let t0=performance.now(),last=t0;const end=k===3?4200:k===2?3200:2200;
+  requestAnimationFrame(function f(t){const d=Math.min(.04,Math.max(0,(t-last)/1000));last=t;g.clearRect(0,0,w,h);g.globalAlpha=Math.max(0,Math.min(1,(end-(t-t0))/700));
+    for(const p of P){p.vy+=h*1.1*d;p.vx*=1-d;p.x+=p.vx*d;p.y+=p.vy*d;p.r+=5*d;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()}
+    if(t-t0<end&&c.isConnected)requestAnimationFrame(f);else c.remove()});
+}
 
 /* architecture */
 const ARCH={en:[
@@ -1529,6 +1569,57 @@ Object.assign(T.fr,{ith:"Les pratiques ITIL dans mon quotidien",itl:"Le volet ge
 const IT={en:[["Incident management","I'm the Tier 3 escalation point. I restore service first and keep people informed along the way."],["Problem management","I do the root cause analysis, fix the cause, and add monitoring that catches a repeat early."],["Change enablement","I pilot, plan a rollback and roll out in phases, watching tickets and logs before the next group."],["Service level management","I handle 30+ tickets a day within SLA in Jira and ServiceNow."],["Knowledge management","I write runbooks and knowledge-base articles, so Tier 1 and Tier 2 can solve it next time."],["Deployment management","I ship devices with Autopilot and packaged apps with PSADT, set up the same way every time."],["Service continuity management","I maintain Veeam backups and validate restores before anyone needs them."],["Supplier management","I handle vendors, licences and budgets."]],
 fr:[["Gestion des incidents","Je suis le point d'escalade de niveau 3. Je rétablis d'abord le service et je tiens les gens informés."],["Gestion des problèmes","Je fais l'analyse de cause, je corrige à la source et j'ajoute une surveillance qui détecte tôt les récidives."],["Habilitation des changements","Je fais un pilote, je prévois un retour arrière et je déploie par phases, en surveillant billets et journaux avant le groupe suivant."],["Gestion des niveaux de service","Je traite plus de 30 billets par jour dans les SLA, dans Jira et ServiceNow."],["Gestion des connaissances","Je rédige procédures et articles, pour que les niveaux 1 et 2 règlent le cas la prochaine fois."],["Gestion des déploiements","Je déploie les appareils avec Autopilot et les applications avec PSADT, configurés de la même façon chaque fois."],["Gestion de la continuité des services","Je maintiens les sauvegardes Veeam et je valide les restaurations avant qu'on en ait besoin."],["Gestion des fournisseurs","Je gère les fournisseurs, les licences et les budgets."]]};
 const r8=render;render=function(){r8();$('itil').innerHTML=IT[L].map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')};
+}
+
+/* contact form. FORM_KEY is the Web3Forms access key (public by design). While it is empty, the form opens the visitor's own email app instead. */
+{
+const FORM_KEY='',MAIL='guymariekayijuka@gmail.com';
+Object.assign(T.en,{fopen:"Send me a message"});Object.assign(T.fr,{fopen:"M'envoyer un message"});
+const LB={en:["MFA for everyone","Legacy authentication blocked","Admin roles through PIM","Compliant devices required","BitLocker on every laptop","Defender with ASR rules","App consent restricted","Safe default sharing links","Labels and DLP","Same-day offboarding","DKIM and DMARC"],
+fr:["MFA pour tous","Authentification héritée bloquée","Rôles d'administration par PIM","Appareils conformes exigés","BitLocker sur chaque portable","Defender avec règles ASR","Consentement aux applications restreint","Liens de partage sûrs par défaut","Étiquettes et DLP","Départs traités le jour même","DKIM et DMARC"]};
+const results=()=>{const f=L==='fr',by=v=>LB[L].filter((_,i)=>scA[i]===v).join(', '),n=Object.keys(scA).length;
+  return [(f?'Bilan de sécurité Microsoft 365 : ':'Microsoft 365 security check: ')+scSum()+'/100'+(n<11?` (${n}/11 ${f?'répondues':'answered'})`:''),
+  [f?'En place : ':'In place: ',by(1)],[f?'À corriger : ':'To fix: ',by(0)],[f?'Sans réponse : ':'Not answered: ',by(undefined)]].map(x=>typeof x==='string'?x:x[1]&&x[0]+x[1]).filter(Boolean).join('\n')};
+let opener=null,withRes=false,busy=false;
+const D=$('fdlg'),F=(id)=>D.querySelector('#'+id);
+const open_=(score,from)=>{opener=from;withRes=Object.keys(scA).length>0;const f=L==='fr',q=(a,b)=>f?b:a,opt=q(' (optional)',' (facultatif)');
+  D.innerHTML=`<button type="button" class="fx" aria-label="${q('Close','Fermer')}">×</button>
+<h2 id="fh">${score?q('Send your results','Envoyer vos résultats'):q('Send me a message','M\'envoyer un message')}</h2>
+<p class="fto"><strong>${q('To:','À :')}</strong> Guy Marie Kayijuka, ${MAIL}</p>
+<div class="fg"><label>${q('Your name','Votre nom')}<input id="fn" autocomplete="name" maxlength="100" required></label>
+<label>${q('Your email','Votre courriel')}<input id="fe" type="email" autocomplete="email" maxlength="200" required></label>
+<label>${q('Company','Entreprise')+opt}<input id="fc" autocomplete="organization" maxlength="120"></label>
+<label>${q('Phone','Téléphone')+opt}<input id="fp" type="tel" autocomplete="tel" maxlength="40"></label></div>
+<label class="fl">Message<textarea id="fm" maxlength="1500" required></textarea></label>
+${withRes?`<label class="fck"><input type="checkbox" id="fr" ${score?'checked':''}>${q('Include my security check results','Joindre les résultats de mon bilan')}</label><p class="fres" id="fres" ${score?'':'hidden'}></p>`:''}
+<input class="hp" id="fb" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="small" style="margin:14px 0">${FORM_KEY?q('Guy gets exactly what you see here, delivered by the form service Web3Forms, and uses it only to reply to you.','Guy reçoit exactement ce que vous voyez ici, par le service de formulaires Web3Forms, et s\'en sert seulement pour vous répondre.'):q('This opens your own email app with everything filled in. Nothing is sent until you press Send there.','Ceci ouvre votre application de courriel avec tout déjà rempli. Rien n\'est envoyé tant que vous n\'appuyez pas sur Envoyer.')}</p>
+<button type="button" class="btn" id="fs">${FORM_KEY?q('Send to Guy','Envoyer à Guy'):q('Open in my email','Ouvrir dans mon courriel')}</button>
+<p class="fmsg" id="fo" role="status"></p>`;
+  F('fm').value=score?q("Hi Guy, I just finished your Microsoft 365 security check and I'd like to talk about the results.","Bonjour Guy, je viens de terminer votre bilan de sécurité Microsoft 365 et j'aimerais en discuter."):'';
+  if(withRes)F('fres').textContent=results();
+  D.showModal();F('fn').focus()};
+const say=(t,e)=>{F('fo').className='fmsg'+(e?' e':'');F('fo').textContent=t};
+const mail=(d)=>{const b=[d.message,d.results,[d.name,d.company,d.phone,d.email].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');return `mailto:${MAIL}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(b.replace(/\n/g,'\r\n'))}`};
+const send=async()=>{if(busy)return;const f=L==='fr',q=(a,b)=>f?b:a,v=id=>F(id).value.trim();
+  const bad=['fn','fe','fm'].filter(id=>{const x=!v(id)||!F(id).checkValidity();F(id).setAttribute('aria-invalid',x);return x});
+  if(bad.length){say(q('Please fill in your name, a valid email and a message.','Indiquez votre nom, un courriel valide et un message.'),1);F(bad[0]).focus();return}
+  const inc=withRes&&F('fr').checked,d={name:v('fn'),email:v('fe'),company:v('fc'),phone:v('fp'),message:v('fm'),results:inc?results():'',subject:inc?`${q('Security check','Bilan de sécurité')} ${scSum()}/100: ${v('fn')}`:`${q('Portfolio message','Message du portfolio')}: ${v('fn')}`};
+  if(!FORM_KEY){const a=document.createElement('a');a.href=mail(d);a.click();say(q('Your email app should be open now. Press Send there to finish. If nothing opened, write to ','Votre application de courriel devrait être ouverte. Appuyez sur Envoyer pour terminer. Si rien ne s\'est ouvert, écrivez à ')+MAIL+'.');return}
+  if(F('fb').value)return;
+  busy=true;F('fs').disabled=true;say(q('Sending...','Envoi en cours...'));
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+    const p={access_key:FORM_KEY,from_name:'Portfolio site'};for(const k in d)if(d[k])p[k]=d[k];
+    const x=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p),signal:c.signal}),j=await x.json();clearTimeout(t);
+    if(!x.ok||!j.success)throw 0;
+    D.innerHTML=`<button type="button" class="fx" aria-label="${q('Close','Fermer')}">×</button><h2 id="fh" tabindex="-1">${q('Sent. Thank you!','Envoyé. Merci!')}</h2><p>${q("Guy has your message and will reply to ","Guy a votre message et répondra à ")}${esc(d.email)}.</p>`;F('fh').focus();
+  }catch(_){say(q("That didn't go through. ","L'envoi n'a pas fonctionné. "),1);const a=document.createElement('a');a.href=mail(d);a.textContent=q('Send it from your own email instead','Envoyez-le plutôt de votre courriel');F('fo').appendChild(a);F('fs').disabled=false}
+  busy=false};
+D.addEventListener('click',e=>{if(e.target.closest('.fx'))D.close();else if(e.target.closest('#fs'))send()});
+D.addEventListener('change',e=>{if(e.target.id==='fr')F('fres').hidden=!e.target.checked});
+D.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox])')){e.preventDefault();send()}});
+D.addEventListener('close',()=>{if(opener&&opener.isConnected)opener.focus({preventScroll:true})});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-form]');if(x)open_(x.dataset.form==='score',x)});
 }
 
 render();

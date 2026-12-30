@@ -895,7 +895,7 @@ const tout=$('tout'),tin=$('tin');
 function run(c){
   const k=c.trim().toLowerCase();if(!k)return;
   if(k==='clear'||k==='cls'){tout.textContent='';return}
-  const f=CMD[k];
+  const f=Object.hasOwn(CMD,k)?CMD[k]:null;
   tout.textContent+=`PS> ${c}\n${f?f():`'${c}' is not recognized. Try Get-Help.`}\n\n`;
   tout.scrollTop=tout.scrollHeight;
 }
@@ -978,7 +978,7 @@ empirelife:{n:"Empire Life",r:"sec",l:"fr",en:"You're hiring a cloud systems adm
 jolera:{n:"Jolera",r:"m365",en:"You're hiring for Microsoft 365 support. I'm the Tier 3 escalation point for 1,000+ users and 2,000+ devices, and I'm available for the 4:00 PM to 1:00 AM EST shift.",fr:"Vous recrutez en soutien Microsoft 365. Je suis le point d'escalade de niveau 3 pour plus de 1 000 utilisateurs et 2 000 appareils, et je suis disponible pour le quart de 16 h à 1 h (HNE).",go:["#work","#interview","#toolkit"]}
 };
 function forKey(){let k='';try{k=new URLSearchParams(location.search).get('for')||''}catch(e){}if(!k){const m=location.hash.match(/for[=-]([\w-]+)/i);if(m)k=m[1]}return k.toLowerCase().replace(/[^a-z0-9-]/g,'')}
-let FK=forKey();if(FOR[FK]&&FOR[FK].alias)FK=FOR[FK].alias;
+let FK=(k=>Object.hasOwn(FOR,k)?k:"")(forKey());if(FOR[FK]&&FOR[FK].alias)FK=FOR[FK].alias;
 function hello(){
   const h=$('hello'),f=FOR[FK];if(!f){h.classList.remove('on');return}
   const fr=L==='fr';
@@ -1513,8 +1513,9 @@ $('lab').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)r
   else if(x.id==='ttre'){LS.tt=[];ttDraw();refocus('tth')}
 });
 
-const DRAW={policy:caDraw,tabletop:ttDraw,hunt:huntDraw,triage:triDraw,chain:chainDraw,phish:phDraw,headers:hdDraw,library:libDraw};
-const labDraw=()=>{tabsDraw();DRAW[LS.tab]()};
+/* a Map, so a crafted #lab- link can only reach the labs listed here */
+const DRAW=new Map([['policy',caDraw],['tabletop',ttDraw],['hunt',huntDraw],['triage',triDraw],['chain',chainDraw],['phish',phDraw],['headers',hdDraw],['library',libDraw]]);
+const labDraw=()=>{tabsDraw();if(DRAW.has(LS.tab))DRAW.get(LS.tab)()};
 $('ltabs').addEventListener('click',e=>{const x=e.target.closest('button');if(x){LS.tab=x.dataset.k;labDraw();refocus('lab-tab-'+LS.tab)}});
 const chk=i=>{LS.ans[i]=$('mis-a'+i).value;const ok=MIS[i][1].test(LS.ans[i].trim().toLowerCase());LS.ok[i]=ok?1:0;LS.msg[i]=ok?'':'x';misDraw();if(!ok)refocus('mis-a'+i);if(LS.ok.every(Boolean))done('hunt')};
 $('lab').addEventListener('input',e=>{const m=e.target.id.match(/^mis-a(\d)$/);if(m)LS.ans[+m[1]]=e.target.value;else if(e.target.id==='kq')LS.kq=e.target.value;else if(e.target.id==='hd')LS.hd=e.target.value});
@@ -1534,7 +1535,7 @@ $('lab').addEventListener('click',async e=>{const x=e.target.closest('button');i
   else if(x.id==='libcopy'){try{await navigator.clipboard.writeText(LIB[LS.lib][4]);x.textContent=T[L].kcopied}catch(_){}}
 });
 /* direct links to one lab: #lab-hunt, #lab-triage, #lab-chain, #lab-policy, #lab-tabletop, #lab-phish, #lab-headers, #lab-library */
-const labHash=()=>{const m=location.hash.match(/^#lab-(\w+)$/);if(m&&DRAW[m[1]]){LS.tab=m[1];labDraw();$('labs').scrollIntoView()}};
+const labHash=()=>{const m=location.hash.match(/^#lab-(\w+)$/);if(m&&DRAW.has(m[1])){LS.tab=m[1];labDraw();$('labs').scrollIntoView()}};
 addEventListener('hashchange',labHash);setTimeout(labHash,0);
 CMD['start-lab']=()=>{setTimeout(()=>{location.hash='#labs'},700);return t2('Loading the cyber range...','Chargement du cyberlabo...')};
 $('tchips').insertAdjacentHTML('beforeend','<button type="button" data-c="Start-Lab">Start-Lab</button>');

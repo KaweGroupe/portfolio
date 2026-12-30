@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guy Marie Kayijuka</title>
-<meta name="claude:search" content="A bilingual English and French portfolio website for a Microsoft 365, cloud security and infrastructure engineer. Visitors play browser cyber labs (threat hunting in KQL, alert triage, policy builder, ransomware tabletop), try a sign-in simulator, filter case studies by role, and see skills, projects, certifications and contact details. Dark navy and glowing blue design with a data-center banner. Also called a resume site, online CV or personal homepage.">
-<meta name="description" content="Microsoft 365, cloud security and infrastructure engineer in Montreal. Case studies, hands-on cyber labs, free tools and resume, in English and French.">
-<meta property="og:type" content="website"><meta property="og:title" content="Guy Marie Kayijuka: Microsoft 365, cloud security and infrastructure"><meta property="og:description" content="Microsoft 365, cloud security and infrastructure engineer in Montreal. Case studies, hands-on cyber labs, free tools and resume, in English and French.">
+<meta name="claude:search" content="A bilingual English and French portfolio website for a senior infrastructure, cloud security and IAM specialist. Visitors play browser cyber labs (threat hunting in KQL, alert triage, policy builder, ransomware tabletop), try a sign-in simulator, filter case studies by role, and see skills, projects, certifications and contact details. Dark navy and glowing blue design with a data-center banner. Also called a resume site, online CV or personal homepage.">
+<meta name="description" content="Senior infrastructure, cloud security and IAM specialist in Montreal. Case studies, hands-on cyber labs, free tools and resume, in English and French.">
+<meta property="og:type" content="website"><meta property="og:title" content="Guy Marie Kayijuka: Microsoft 365, cloud security and infrastructure"><meta property="og:description" content="Senior infrastructure, cloud security and IAM specialist in Montreal. Case studies, hands-on cyber labs, free tools and resume, in English and French.">
 <link rel="canonical" href="https://gmk.groupekawe.com/"><meta property="og:url" content="https://gmk.groupekawe.com/"><meta property="og:image" content="https://gmk.groupekawe.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235cb4ff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='25' text-anchor='middle' fill='%2304101f'%3EGMK%3C/text%3E%3C/svg%3E">
@@ -716,7 +716,7 @@ zh:"How secure is your Microsoft 365, really?",zl:"Eight yes-or-no questions. Si
 th:"Prefer the command line?",tlx:"Explore my profile the way I explore a tenant. Type a command or tap one below.",
 k1:"My time in Montreal",k2:"Your time",kov:"",kovs:"Same time zone: full overlap.",kovd:"hours apart. I'm used to working across time zones.",n1:"Try it",n2:"Work",n3:"Field guides",n4:"Projects",n5:"Contact",
 kick:"Every breach starts with one sign-in. I make sure the wrong one never gets through.",
-role:"Microsoft 365, Cloud Security & Infrastructure Engineer",
+role:"Senior Infrastructure, Cloud Security & IAM Specialist",
 intro:"I build secure, modern digital workplaces: Zero Trust identity, managed endpoints, protected data and audit-ready cloud. Tier 3 escalation point for 1,000+ users, Microsoft certified in Azure security, and a builder of AI tools on the side. Montreal-based, bilingual, open to remote roles.",
 cta1:"Test my security logic",cta2:"Get in touch",
 f1:"years in IT",f2:"users supported",f3:"devices managed",f4:"tickets a day within SLA",
@@ -745,7 +745,7 @@ zh:"Votre Microsoft 365 est-il vraiment sécurisé?",zl:"Huit questions oui ou n
 th:"Vous préférez la ligne de commande?",tlx:"Explorez mon profil comme j'explore un locataire. Tapez une commande ou choisissez-en une ci-dessous.",
 k1:"Mon heure à Montréal",k2:"Votre heure",kov:"",kovs:"Même fuseau horaire : chevauchement complet.",kovd:"heures d'écart. J'ai l'habitude de travailler entre fuseaux horaires.",n1:"Essayez",n2:"Réalisations",n3:"Guides",n4:"Projets",n5:"Contact",
 kick:"Chaque brèche commence par une connexion. Je m'assure que la mauvaise ne passe jamais.",
-role:"Ingénieur Microsoft 365, sécurité infonuagique et infrastructure",
+role:"Spécialiste senior infrastructure, sécurité cloud et IAM",
 intro:"Je bâtis des milieux de travail numériques modernes et sécurisés : identités Zero Trust, terminaux gérés, données protégées et nuage prêt pour l'audit. Expert de niveau 3 pour plus de 1 000 utilisateurs, certifié Microsoft en sécurité Azure, et concepteur d'outils d'IA à mes heures. Basé à Montréal, bilingue, ouvert au télétravail.",
 cta1:"Testez ma logique de sécurité",cta2:"Me joindre",
 f1:"ans en TI",f2:"utilisateurs soutenus",f3:"appareils gérés",f4:"billets par jour, dans les SLA",
@@ -882,7 +882,7 @@ $('mgo').addEventListener('click',match);
 $('msample').addEventListener('click',()=>{$('jd').value=SAMPLE;match()});
 const CMD={
 "get-help":()=>"Commands: Get-Profile, Get-Skills, Get-Certifications, Get-Experience, Get-Projects, Test-ZeroTrust, Get-Availability, Start-Lab, Hire-Guy, Clear",
-"get-profile":()=>"Name      : Guy Marie Kayijuka\nRole      : Microsoft 365, Cloud Security & Infrastructure Engineer\nLocation  : Montreal, QC (remote-ready)\nLanguages : English, French\nExperience: 9+ years",
+"get-profile":()=>"Name      : Guy Marie Kayijuka\nRole      : Senior Infrastructure, Cloud Security & IAM Specialist\nLocation  : Montreal, QC (remote-ready)\nLanguages : English, French\nExperience: 9+ years",
 "get-skills":()=>skills[L].map((h,i)=>h.padEnd(26)+': '+skillTags[i].slice(0,5).join(', ')).join('\n'),
 "get-certifications":()=>"AZ-500  Azure Security Engineer Associate\nAZ-104  Azure Administrator Associate\nCCNA    Cisco Certified Network Associate\nFCA     Fortinet Certified Associate\nNext    SC-100  Cybersecurity Architect Expert\nNext    ITIL Foundation",
 "get-experience":()=>tl[L].map(j=>j[0].padEnd(16)+j[1]).join('\n'),
@@ -930,14 +930,14 @@ function status(){
   $('stime').textContent=(L==='fr'?'Uptime 9+ ans':'Uptime 9+ years');
 }
 const IV={en:[
-["Tell me about yourself.","I'm a Microsoft 365, cloud security and infrastructure engineer with 9+ years in IT. Today I'm the Tier 3 escalation point for 1,000+ users and 2,000+ devices, where I've built Zero Trust identity, modern endpoint management and audit-ready compliance. On the side I build web apps and AI tools."],
+["Tell me about yourself.","I'm a senior infrastructure, cloud security and IAM specialist with 9+ years in IT. Today I'm the Tier 3 escalation point for 1,000+ users and 2,000+ devices, where I've built Zero Trust identity, modern endpoint management and audit-ready compliance. On the side I build web apps and AI tools."],
 ["What's your strongest skill?","Identity. I design and enforce Conditional Access, MFA and PIM in Entra ID, and I've rolled out passwordless sign-in with Windows Hello and FIDO2 YubiKeys. Most breaches start with a sign-in, so that's where I put my energy."],
 ["Why remote, and can you work our hours?","I'm based in Montreal and fully set up for remote work. I'm available for evening, after-hours and on-call schedules, and I'll match the hours your team needs."],
 ["What's a project you're proud of?","Getting our tenant ready for Copilot. Copilot shows people everything they can already access, so I audited SharePoint, Teams and OneDrive permissions, removed oversharing, and applied Purview labels and DLP before rollout."],
 ["How do you handle a critical incident?","Contain first, communicate early, then fix the root cause. I own the escalation end to end, write the RCA, and turn the fix into a runbook so Tier 1 and Tier 2 can handle it next time."],
 ["Why should we hire you?","You get someone who does the hands-on work and makes it last: secure controls, automation in PowerShell and Graph, clear documentation, and a team that's been coached to use them. In English and French."]],
 fr:[
-["Parlez-moi de vous.","Je suis ingénieur Microsoft 365, sécurité infonuagique et infrastructure, avec plus de 9 ans en TI. Je suis le point d'escalade de niveau 3 pour plus de 1 000 utilisateurs et 2 000 appareils, où j'ai bâti des identités Zero Trust, une gestion moderne des terminaux et une conformité prête pour l'audit. À côté, je conçois des applications Web et des outils d'IA."],
+["Parlez-moi de vous.","Je suis spécialiste senior en infrastructure, sécurité cloud et IAM avec plus de 9 ans en TI. Je suis le point d'escalade de niveau 3 pour plus de 1 000 utilisateurs et 2 000 appareils, où j'ai bâti des identités Zero Trust, une gestion moderne des terminaux et une conformité prête pour l'audit. À côté, je conçois des applications Web et des outils d'IA."],
 ["Quelle est votre plus grande force?","Les identités. Je conçois et j'applique l'accès conditionnel, la MFA et PIM dans Entra ID, et j'ai déployé la connexion sans mot de passe avec Windows Hello et des clés FIDO2 YubiKey. La plupart des brèches commencent par une connexion."],
 ["Pourquoi le télétravail, et pouvez-vous suivre notre horaire?","Je suis basé à Montréal et entièrement équipé pour le télétravail. Je suis disponible pour des horaires de soir, hors heures et de garde, et je m'adapte à l'horaire de votre équipe."],
 ["Un projet dont vous êtes fier?","Préparer notre locataire pour Copilot. Copilot montre tout ce à quoi chacun a déjà accès, alors j'ai audité les permissions SharePoint, Teams et OneDrive, éliminé le partage excessif et appliqué les étiquettes et la DLP de Purview avant le déploiement."],

@@ -316,6 +316,15 @@ footer{background:#040c18;color:var(--soft);font-size:14px;padding:18px max(5vw,
 .sdlg{width:min(1180px,calc(100vw - 24px),max(340px,calc((100dvh - 220px)*1.6)));max-width:none}.sdlg h2{font-size:22px}
 .sv{overflow:auto;border-radius:12px;border:1px solid var(--line);background:#fff}.sv img{width:100%;height:auto;aspect-ratio:8/5}.sv.big img{width:1280px;max-width:none}
 .sn{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.sn button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--sky);background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer}.sn span{margin-left:auto;color:var(--soft);font-size:14.5px}
+/* light that follows the cursor or finger */
+#glow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4;opacity:0;transition:opacity .45s}
+#glow.on{opacity:1}
+#glow>i{position:absolute;left:0;top:0;display:none;background:radial-gradient(340px circle at var(--x) var(--y),rgba(92,180,255,.15),transparent 70%)}
+#glow>i::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(260px circle at var(--x) var(--y),#9bd2ff,rgba(92,180,255,.45) 45%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#glow>b{position:absolute;left:-350px;top:-350px;width:700px;height:700px;background:radial-gradient(closest-side,rgba(92,180,255,.09),transparent)}
+.btn,nav a,#lang{transition:box-shadow .25s,color .2s,text-shadow .25s}
+@media(hover:hover){.btn:hover{box-shadow:0 0 26px rgba(255,107,74,.55)}.btn.ghost:hover,#lang:hover{box-shadow:0 0 24px rgba(92,180,255,.5)}nav a:hover{text-shadow:0 0 14px rgba(92,180,255,.9)}}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){#glow{display:none}}
 #boom{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 </style>
 </head>
@@ -1599,6 +1608,28 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-shot]');if
 D.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;if(x.matches('.fx'))D.close();else if(x.dataset.s){const n=x.dataset.s;go(+n);D.querySelector(`[data-s="${n}"]`).focus()}else{big=!big;draw();D.querySelector('[data-z]').focus()}});
 D.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n&&!e.target.closest('.sv.big')){e.preventDefault();go(n);D.querySelector(`[data-s="${n}"]`).focus()}});
 D.addEventListener('close',()=>{const b=document.querySelector(`[data-shot="${opener}"]`);if(b)b.focus({preventScroll:true})});
+}
+
+/* light that follows the cursor or finger: cards near it brighten. One overlay, so it never touches the cards themselves. */
+if(!matchMedia('(prefers-reduced-motion:reduce),(forced-colors:active)').matches){
+const CARDS='.card,.facts div,.status,.steps div,.cert div,.itil div,details.g,.mg button,.ltabs button,.fit button,.sh button,.iv .qs button,.iv .ans,.sc ol>li,.scout,.qrow,.layer,.archd,.inc .ph,.verdict,.score,.ask,.mis li,.tri article,.ctrls button,.hres div,.pols section,.scn li,.choice button,.jr li,.tk .tb,.banner,.code,.term',NEAR=150;
+const G=document.createElement('div');G.id='glow';G.setAttribute('aria-hidden','true');G.innerHTML='<b></b>'+'<i></i>'.repeat(14);document.body.appendChild(G);
+const spot=G.firstChild,pool=[...G.querySelectorAll('i')];let x=0,y=0,raf=0,off=0;
+const paint=()=>{raf=0;const hit=[];
+  for(const e of document.querySelectorAll(CARDS)){const r=e.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)continue;
+    const d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(d<NEAR)hit.push([d,r,e])}
+  hit.sort((a,b)=>a[0]-b[0]);const look=hit.slice(0,pool.length).map(h=>getComputedStyle(h[2]).borderRadius);
+  spot.style.transform=`translate(${x}px,${y}px)`;
+  pool.forEach((i,n)=>{const h=hit[n],s=i.style;if(!h){s.display='none';return}const r=h[1];
+    s.display='block';s.width=r.width+'px';s.height=r.height+'px';s.transform=`translate(${r.left}px,${r.top}px)`;s.borderRadius=look[n];s.setProperty('--x',x-r.left+'px');s.setProperty('--y',y-r.top+'px')})};
+const ask=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+const move=(a,b)=>{x=a;y=b;clearTimeout(off);G.classList.add('on');ask()},hide=()=>G.classList.remove('on');
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e.clientX,e.clientY)},{passive:true});
+document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
+const touch=e=>{const t=e.touches[0];if(t)move(t.clientX,t.clientY)};
+addEventListener('touchstart',touch,{passive:true});addEventListener('touchmove',touch,{passive:true});
+for(const k of['touchend','touchcancel'])addEventListener(k,()=>{clearTimeout(off);off=setTimeout(hide,500)},{passive:true});
+addEventListener('scroll',()=>{if(G.classList.contains('on'))ask()},{passive:true});
 }
 
 /* contact form. FORM_KEY is the Web3Forms access key (public by design). If it is empty, the form opens the visitor's own email app instead. */

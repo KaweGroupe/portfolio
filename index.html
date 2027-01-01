@@ -325,6 +325,17 @@ footer{background:#040c18;color:var(--soft);font-size:14px;padding:18px max(5vw,
 .btn,nav a,#lang{transition:box-shadow .25s,color .2s,text-shadow .25s}
 @media(hover:hover){.btn:hover{box-shadow:0 0 26px rgba(255,107,74,.55)}.btn.ghost:hover,#lang:hover{box-shadow:0 0 24px rgba(92,180,255,.5)}nav a:hover{text-shadow:0 0 14px rgba(92,180,255,.9)}}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){#glow{display:none}}
+/* effects */
+.facts strong{font-variant-numeric:tabular-nums}
+#prog{position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:linear-gradient(90deg,var(--sky),var(--ok));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.hero{position:relative}.hero>.wrap{position:relative;z-index:1}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#netbtn{position:absolute;right:max(5vw,16px);bottom:8px;z-index:2;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(7,20,39,.8);color:var(--soft);font:inherit;font-size:13px;cursor:pointer}#netbtn:hover{color:#fff;border-color:var(--sky)}
+#alarm{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(30,4,10,.93);transition:background .8s;cursor:pointer}
+#alarm.ok{background:rgba(4,30,22,.94)}
+#alarm div{width:min(560px,100%);border:2px solid var(--bad);border-radius:18px;padding:clamp(20px,5vw,34px);background:#020812;font:15px/1.7 ui-monospace,Consolas,monospace;color:#cfe3f5;transition:border-color .8s}#alarm.ok div{border-color:var(--ok)}
+#alarm strong{display:block;font-size:clamp(24px,6vw,36px);line-height:1.2;color:var(--bad);margin-bottom:12px}#alarm.ok strong{color:var(--ok)}
+#alarm p{margin:0}#alarm small{display:block;margin-top:14px;color:var(--soft);font-size:13px}
 #boom{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 </style>
 </head>
@@ -1620,8 +1631,8 @@ const paint=()=>{raf=0;const hit=[];
     const d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(d<NEAR)hit.push([d,r,e])}
   hit.sort((a,b)=>a[0]-b[0]);const look=hit.slice(0,pool.length).map(h=>getComputedStyle(h[2]).borderRadius);
   spot.style.transform=`translate(${x}px,${y}px)`;
-  pool.forEach((i,n)=>{const h=hit[n],s=i.style;if(!h){s.display='none';return}const r=h[1];
-    s.display='block';s.width=r.width+'px';s.height=r.height+'px';s.transform=`translate(${r.left}px,${r.top}px)`;s.borderRadius=look[n];s.setProperty('--x',x-r.left+'px');s.setProperty('--y',y-r.top+'px')})};
+  pool.forEach((i,n)=>{const h=hit[n],s=i.style;if(!h){s.display='none';return}const t=h[2].style.transform,w=t?h[2].offsetWidth:h[1].width,v=t?h[2].offsetHeight:h[1].height,r={left:(h[1].left+h[1].right-w)/2,top:(h[1].top+h[1].bottom-v)/2,width:w,height:v};
+    s.display='block';s.width=r.width+'px';s.height=r.height+'px';s.transform=`translate(${r.left}px,${r.top}px) ${t}`;s.borderRadius=look[n];s.setProperty('--x',x-r.left+'px');s.setProperty('--y',y-r.top+'px')})};
 const ask=()=>{if(!raf)raf=requestAnimationFrame(paint)};
 const move=(a,b)=>{x=a;y=b;clearTimeout(off);G.classList.add('on');ask()},hide=()=>G.classList.remove('on');
 addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e.clientX,e.clientY)},{passive:true});
@@ -1630,6 +1641,69 @@ const touch=e=>{const t=e.touches[0];if(t)move(t.clientX,t.clientY)};
 addEventListener('touchstart',touch,{passive:true});addEventListener('touchmove',touch,{passive:true});
 for(const k of['touchend','touchcancel'])addEventListener(k,()=>{clearTimeout(off);off=setTimeout(hide,500)},{passive:true});
 addEventListener('scroll',()=>{if(G.classList.contains('on'))ask()},{passive:true});
+}
+
+/* effects. Everything here except the progress bar is off when the visitor reduces motion. */
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fr2=(a,b)=>L==='fr'?b:a;
+/* reading progress */
+const bar=document.createElement('i');bar.id='prog';bar.setAttribute('aria-hidden','true');document.querySelector('nav').appendChild(bar);
+const prog=()=>{const d=document.documentElement,m=d.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?Math.min(1,scrollY/m):0})`};
+addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+/* secret command: Block-Breach */
+const hint=CMD['get-help'];CMD['get-help']=()=>hint()+fr2('\nOne command is missing from this list. Hint: what do you do to a breach?','\nUne commande manque à cette liste. Indice : Block-...');
+CMD['block-breach']=()=>{const w=fr2(['INTRUSION DETECTED','Sign-in from an unknown device','Conditional Access: blocked','Sessions revoked','Device isolated in Defender','BREACH BLOCKED','Simulation. Press any key or tap to close.'],['INTRUSION DÉTECTÉE','Connexion depuis un appareil inconnu','Accès conditionnel : bloqué','Sessions révoquées','Appareil isolé dans Defender','BRÈCHE BLOQUÉE','Simulation. Appuyez sur une touche ou touchez l\'écran pour fermer.']);
+  if(!calm){const o=document.createElement('div');o.id='alarm';o.innerHTML=`<div><strong>${w[0]}</strong><section></section><small>${w[6]}</small></div>`;document.body.appendChild(o);
+    const T0=[],at=(f,t)=>T0.push(setTimeout(f,t)),end=()=>{T0.forEach(clearTimeout);removeEventListener('keydown',end,true);o.remove()};
+    w.slice(1,5).forEach((l,i)=>at(()=>{const q=document.createElement('p');q.textContent=(i?'✔ ':'> ')+l;o.querySelector('section').appendChild(q)},400+i*650));
+    at(()=>{o.classList.add('ok');o.querySelector('strong').textContent=w[5];boom(2)},3100);at(end,7000);
+    o.addEventListener('click',end);setTimeout(()=>{if(o.isConnected)addEventListener('keydown',end,true)},300)}
+  return w.slice(1,5).map((l,i)=>(i?'[OK] ':'[!] ')+l).join('\n')+'\n'+w[5]+fr2('. You found the secret command.','. Vous avez trouvé la commande secrète.')};
+
+if(!calm){
+/* numbers count up once */
+document.querySelectorAll('.facts strong').forEach(e=>{const full=e.textContent,n=+full.replace(/\D/g,''),suf=full.replace(/[\d,]/g,'');let t0=0;
+  const f=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/1300),v=Math.round(n*(1-Math.pow(1-k,3)));e.textContent=k<1?v.toLocaleString('en-US')+suf:full;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+/* cards slide in the first time they appear. Nothing is hidden beforehand, so text is never lost. */
+const seen=new WeakSet(),io=new IntersectionObserver(es=>{let n=0;es.forEach(x=>{const e=x.target;if(!x.isIntersecting||seen.has(e))return;seen.add(e);io.unobserve(e);
+  if(x.boundingClientRect.top>innerHeight*.45)e.animate([{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],{duration:620,delay:Math.min(n++,5)*80,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})})});
+document.querySelectorAll('.band:not(.hero) h2,.grid>.card,.steps>div,.cert>div,.itil>div,.mg>div,.tl .row').forEach(e=>io.observe(e));
+/* cards tilt toward a mouse */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){let c=null;
+  const flat=()=>{if(c){const e=c;e.style.transition='transform .35s,opacity .2s';e.style.transform='';c=null}};
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const q=e.target.closest&&e.target.closest('.card,.facts>div');if(q!==c)flat();if(!q)return;
+    if(!c){c=q;q.style.transition='transform .12s linear,opacity .2s'}
+    const b=q.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width*2-1)),y=Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height*2-1)),m=b.height>260?2.2:5;
+    q.style.transform=`perspective(900px) rotateX(${(-y*m).toFixed(2)}deg) rotateY(${(x*m).toFixed(2)}deg)`},{passive:true});
+  document.documentElement.addEventListener('pointerleave',flat)}
+/* the terminal types its first command, unless the visitor gets there first */
+{let stop=false,started=false;const halt=()=>{if(started&&!stop){tin.value=''}stop=true};
+  ['pointerdown','keydown'].forEach(k=>tin.addEventListener(k,halt));$('tchips').addEventListener('click',halt,true);
+  new IntersectionObserver((es,o)=>{if(!es.some(x=>x.isIntersecting)||started)return;started=true;o.disconnect();const w='Get-Profile';let i=0;
+    setTimeout(function k(){if(stop)return;tin.value=w.slice(0,++i);if(i<w.length)setTimeout(k,70);else setTimeout(()=>{if(!stop){stop=true;tin.value='';run(w)}},450)},700)}).observe($('tform'))}
+/* security network behind the name: a red dot is a threat, its neighbours close around it and it turns green */
+{const H=document.querySelector('.hero'),c=document.createElement('canvas');c.id='net';c.setAttribute('aria-hidden','true');H.prepend(c);
+const btn=document.createElement('button');btn.id='netbtn';btn.type='button';H.appendChild(btn);
+const g=c.getContext('2d');let W=0,Hh=0,N=[],mx=-999,my=-999,on=true,vis=true,raf=0,last=0,bad=null,next=2.5,clock=0;
+try{on=localStorage.getItem('gmk-net')!=='off'}catch(_){}
+const size=()=>{const d=Math.min(2,devicePixelRatio||1),w=H.clientWidth,h=H.clientHeight;if(w===W&&Math.abs(h-Hh)<90)return;W=w;Hh=h;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);
+  const n=Math.round(Math.min(84,w*h/11500));N=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*16,vy:(Math.random()-.5)*16}));bad=null;draw()};
+const draw=()=>{g.clearRect(0,0,W,Hh);const R=135,age=bad?clock-bad.t:0,col=!bad?'':age<1.6?'255,93,108':'61,220,151';
+  for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<R){const h=bad&&(a===bad.n||b===bad.n);g.strokeStyle=`rgba(${h?col:'92,180,255'},${(1-d/R)*(h?.8:.36)})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+    const d=Math.hypot(a.x-mx,a.y-my);if(d<170){g.strokeStyle=`rgba(155,210,255,${(1-d/170)*.55})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(mx,my);g.stroke()}
+    g.fillStyle=bad&&a===bad.n?`rgb(${col})`:'rgba(130,200,255,.7)';g.beginPath();g.arc(a.x,a.y,bad&&a===bad.n?5:2,0,7);g.fill()}
+  if(bad){const k=age<1.6?age/1.6:(age-1.6)/1.6;g.strokeStyle=`rgba(${col},${(1-k)*.8})`;g.lineWidth=2;g.beginPath();g.arc(bad.n.x,bad.n.y,age<1.6?36-26*k:8+34*k,0,7);g.stroke();g.lineWidth=1}};
+const tick=t=>{raf=0;if(!on||!vis||document.hidden)return;if(t-last>30){const d=Math.min(.06,(t-last)/1000);last=t;clock+=d;
+    for(const a of N){a.x+=a.vx*d;a.y+=a.vy*d;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>Hh)a.vy*=-1;a.x=Math.max(0,Math.min(W,a.x));a.y=Math.max(0,Math.min(Hh,a.y))}
+    if(bad&&clock-bad.t>3.2){bad=null;next=clock+4}if(!bad&&clock>next){const o=c.getBoundingClientRect(),B=[...H.querySelectorAll('.kicker,.banner,.facts,.status,.btns,.txt,h1,.hello')].map(e=>e.getBoundingClientRect()),open=N.filter(a=>{const X=a.x+o.left,Y=a.y+o.top;return a.x>20&&a.x<W-20&&Y>90&&Y<innerHeight-20&&!B.some(b=>b.width&&X>b.left-14&&X<b.right+14&&Y>b.top-14&&Y<b.bottom+14)});if(open.length)bad={n:open[Math.floor(Math.random()*open.length)],t:clock};else next=clock+1}draw()}
+  raf=requestAnimationFrame(tick)};
+const go=()=>{if(!raf&&on&&vis&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}};
+const label=()=>btn.textContent=on?fr2('Pause background','Arrêter le fond animé'):fr2('Play background','Animer le fond');
+btn.addEventListener('click',()=>{on=!on;label();try{localStorage.setItem('gmk-net',on?'on':'off')}catch(_){}go()});
+addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top},{passive:true});
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(H);document.addEventListener('visibilitychange',go);new ResizeObserver(size).observe(H);size();go();
+const r9=render;render=function(){r9();label()}}
+}
 }
 
 /* contact form. FORM_KEY is the Web3Forms access key (public by design). If it is empty, the form opens the visitor's own email app instead. */
